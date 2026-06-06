@@ -1,0 +1,84 @@
+.hero-section-clip {
+    --clip-top: 50%;
+    --clip-width: 13.5rem;
+    --clip-height: 17rem;
+    --clip-frame-width: calc(var(--clip-width) * 2);
+
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 20, 0.72);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%,
+            50% calc(var(--clip-top) - var(--clip-height)),
+            50% calc(var(--clip-top) + var(--clip-height)),
+            50% calc(var(--clip-top) + var(--clip-height)),
+            50% calc(var(--clip-top) - var(--clip-height)),
+            50% calc(var(--clip-top) - var(--clip-height)));
+    transition: clip-path 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.hero-section-clip.animate {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%,
+            calc(50% - var(--clip-width)) calc(var(--clip-top) - var(--clip-height)),
+            calc(50% - var(--clip-width)) calc(var(--clip-top) + var(--clip-height)),
+            calc(50% + var(--clip-width)) calc(var(--clip-top) + var(--clip-height)),
+            calc(50% + var(--clip-width)) calc(var(--clip-top) - var(--clip-height)),
+            calc(50% - var(--clip-width)) calc(var(--clip-top) - var(--clip-height)));
+}
+
+.hero-section-clip .frame {
+    transition: width 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.hero-section-clip.animate .frame {
+    width: var(--clip-frame-width);
+}
+
+@media (min-width: 991px) {
+
+    .hero-section-clip [clip-left],
+    .hero-section-clip [clip-right] {
+        transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .hero-section-clip [clip-left] {
+        right: 50%;
+        transform: translateX(0);
+    }
+
+    .hero-section-clip [clip-right] {
+        left: 50%;
+        transform: translateX(0);
+    }
+
+    .hero-section-clip.animate [clip-left] {
+        transform: translateX(calc((var(--clip-width)  + 1.5rem) * -1 ));
+    }
+
+    .hero-section-clip.animate [clip-right] {
+        transform: translateX(calc(var(--clip-width)  + 1.5rem));
+    }
+}
+
+@media (max-width: 991px) {
+    .hero-section-clip {
+        --clip-top: 40.5%;
+        --clip-width: 44.5%;
+        --clip-height: 17.5rem;
+        --clip-frame-width: calc(var(--clip-width) * 2.15);
+    }
+
+    .hero-section-clip [clip-left],
+    .hero-section-clip [clip-right] {
+        transition: none;
+    }
+}
+
+
+@media (max-width: 767px) {
+    .hero-section-clip {
+        --clip-top: 20.3rem;
+        --clip-width: 44.7%;
+        --clip-height: 10rem;
+        --clip-frame-width: calc(var(--clip-width) * 2.15);
+    }
+}
